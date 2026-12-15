@@ -1,3 +1,185 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rift Coach · 内测进度</title>
-<style>body{margin:12vh auto;padding:6vw;max-width:44rem;background:#10131a;color:#edf2fc;font:18px/1.8 system-ui}a{color:#8bdbcb}</style>
-<img src="./rift/mark.svg" width="56" alt=""><h1>Rift Coach</h1><p>英雄联盟 Windows 复盘工具</p><p>新版正在验证，在线 AI 邀请码暂未开放领取。无需提交邮箱。</p><a href="/skillrunner/">SkillRunner</a></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1014">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'">
+  <title>Rift Coach · 英雄联盟赛后复盘与训练</title>
+  <meta name="description" content="从刚打完的一局开始。查同一对位的补刀差，核对时间线，带走一项下局可以试的练习。看 Windows 客户端实录，或用邀请码下载内测版。">
+  <link rel="icon" href="./rift/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./rift/screen.css?v=6">
+  <link rel="preload" href="./rift/han.woff2?v=6" as="font" type="font/woff2" crossorigin>
+  <script src="./rift/site.js?v=6" defer></script>
+  <script src="./rift/download.js?v=6" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="./rift/mark.svg" width="34" height="34" alt="">Rift Coach</a>
+    <nav aria-label="站内导航">
+      <a href="#watch">实机演示</a><a href="#look">界面预览</a><a href="#practice">试做一题</a><a href="#faq">常见问题</a>
+    </nav>
+    <a class="nav-cta" href="#download">内测下载 <svg  width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="lede">
+        <p class="edition">英雄联盟 <span>/</span> Windows 赛后复盘</p>
+        <h1>少了 <em>13</em> 刀，<br>都是漏刀吗？</h1>
+        <p class="intro">这把小鱼人打冰女，10 分钟落后 <span class="nobr">13 刀。</span><br class="wide">跟自己前几场比，哪段亏了，哪段追回来了？</p>
+        <div class="actions">
+          <a class="primary" href="#watch" data-watch><svg class="play" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8Z"/></svg> 看 36 秒实录</a>
+          <a class="secondary" href="#download">用邀请码下载 <span>↘</span></a>
+        </div>
+      </div>
+      <figure class="opening">
+        <button type="button" class="capture hero-img" data-zoom aria-label="放大查看补刀追问的完整界面">
+          <img fetchpriority="high" width="1920" height="1200" src="./rift/farm-next.webp" alt="追问十到十五分钟。七场同一对位，每局这五分钟的补刀差中位数是零，有两场可点开对照。">
+          <span><svg  width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption><span>战绩追问 <i>·</i> 客户端截图</span><span>合成战绩</span></figcaption>
+      </figure>
+    </section>
+    <section id="watch" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>跟着复盘一局</h2>
+          <div class="switch" role="group" aria-label="选择实录">
+            <button type="button" data-show="lane" aria-pressed="true">对线补刀</button>
+            <button type="button" data-show="dragon" aria-pressed="false">小龙争夺</button>
+          </div>
+        </div>
+      <article class="film" data-clip="lane" aria-labelledby="movie-lane">
+        <div class="cinema">
+          <video controls playsinline preload="none" poster="./rift/poster-lane.webp" width="1920" height="1200" aria-label="小鱼人打冰女，这 13 刀差在哪？，无声带字幕" aria-describedby="chapters-lane">
+            <source src="./rift/lane.mp4" type="video/mp4">
+          </video>
+          <div class="film-note"><span>客户端录屏 · 合成战绩 · 无声字幕</span><a href="./rift/lane.mp4">单独打开视频 ↗</a></div>
+        </div>
+        <div class="chapters">
+          <h3 id="movie-lane">这 13 刀差在哪？</h3>
+          <p id="chapters-lane">点时间跳转 · 全片 00:36</p>
+          <ol>
+            <li><button type="button" data-start="0"><time datetime="PT0S">00:00</time><span>对线复盘</span></button><p>小鱼人打冰女，少了 13 刀，全是自己漏的吗？</p></li>
+            <li><button type="button" data-start="4.12"><time datetime="PT4.12S">00:04</time><span>问战绩</span></button><p>先看同一组对位。过去 7 场，10 分钟补了多少刀？</p></li>
+            <li><button type="button" data-start="9.68"><time datetime="PT9.68S">00:09</time><span>接着问</span></button><p>再看后五分钟。单算这段，双方补刀差的中位数是 0。</p></li>
+            <li><button type="button" data-start="15.16"><time datetime="PT15.16S">00:15</time><span>打开对照</span></button><p>点右边这局。你补了 35 刀，对手补了 29 刀。</p></li>
+            <li><button type="button" data-start="17.88"><time datetime="PT17.88S">00:17</time><span>回到这局</span></button><p>10 分钟差 13 刀，到 15 分钟追回了 6 刀。</p></li>
+            <li><button type="button" data-start="21.72"><time datetime="PT21.72S">00:21</time><span>看具体情况</span></button><p>这局的差距，在你之前六场相同对位的常见范围内。</p></li>
+            <li><button type="button" data-start="29.24"><time datetime="PT29.24S">00:29</time><span>下局练一件事</span></button><p>第一次换血前，想好 E 留给哪个技能，或者往哪里退。</p></li>
+          </ol>
+          <button class="transcript" aria-expanded="false" type="button">查看全部字幕</button>
+        </div>
+      </article>
+      <article class="film" data-clip="dragon" aria-labelledby="movie-dragon" hidden>
+        <div class="cinema">
+          <video controls playsinline preload="none" poster="./rift/poster-dragon.webp" width="1920" height="1200" aria-label="击杀之后拿龙，这条龙是靠我拿的吗？，无声带字幕" aria-describedby="chapters-dragon">
+            <source src="./rift/dragon.mp4" type="video/mp4">
+          </video>
+          <div class="film-note"><span>客户端录屏 · 合成战绩 · 无声字幕</span><a href="./rift/dragon.mp4">单独打开视频 ↗</a></div>
+        </div>
+        <div class="chapters">
+          <h3 id="movie-dragon">这条龙是靠我拿的吗？</h3>
+          <p id="chapters-dragon">点时间跳转 · 全片 00:35</p>
+          <ol>
+            <li><button type="button" data-start="0"><time datetime="PT0S">00:00</time><span>时间线复盘</span></button><p>击杀了对方打野，小龙就是靠我拿下的？</p></li>
+            <li><button type="button" data-start="4.84"><time datetime="PT4.84S">00:04</time><span>核对记录</span></button><p>15:07 击杀螳螂。15 秒后，我方拿到小龙。</p></li>
+            <li><button type="button" data-start="9.52"><time datetime="PT9.52S">00:09</time><span>问这波</span></button><p>最后一击是男枪。谁先开龙、你有没有打龙，得看录像。</p></li>
+            <li><button type="button" data-start="17.16"><time datetime="PT17.16S">00:17</time><span>换一波</span></button><p>22:54 自己阵亡。6 秒后掉龙，又该怎么看？</p></li>
+            <li><button type="button" data-start="21.28"><time datetime="PT21.28S">00:21</time><span>模拟练习</span></button><p>先看一个条件。己方打野马上到，先守住有视野的入口。</p></li>
+            <li><button type="button" data-start="28.08"><time datetime="PT28.08S">00:28</time><span>换个条件</span></button><p>打野还要半分钟复活。这回，先叫队友撤。</p></li>
+          </ol>
+          <button class="transcript" aria-expanded="false" type="button">查看全部字幕</button>
+        </div>
+      </article>
+        <noscript><p>浏览器未开启脚本，可以直接观看 <a href="./rift/lane.mp4">补刀复盘</a> 和 <a href="./rift/dragon.mp4">小龙复盘</a>。</p></noscript>
+      </div>
+    </section>
+    <section class="paper" id="look">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>从战绩点进这一局</h2>
+          <p>客户端截图 <i>·</i> 合成战绩 <i>·</i> 点图放大</p>
+        </div>
+        <div class="gallery">
+          <div class="choices" role="group" aria-label="切换客户端界面">
+            <button type="button" data-screen="history" aria-pressed="false" aria-controls="preview"><span>我的战绩</span><small>想看自己哪几局用过小鱼人？可以按英雄、分路和胜负筛选。</small></button>
+            <button type="button" data-screen="review" aria-pressed="true" aria-controls="preview"><span>单局对位</span><small>10 分钟差 13 刀，15 分钟差 7 刀。先看看是哪段时间追了回来。</small></button>
+            <button type="button" data-screen="timeline" aria-pressed="false" aria-controls="preview"><span>时间线</span><small>15:07 击杀螳螂，15:22 我方拿龙。先核对谁参与了击杀，再看谁拿到龙。</small></button>
+            <button type="button" data-screen="match-coach" aria-pressed="false" aria-controls="preview"><span>问这局</span><small>这次的补刀差，在你前六场相同对位的常见范围内吗？</small></button>
+            <button type="button" data-screen="training" aria-pressed="false" aria-controls="preview"><span>决策训练</span><small>左边是这局发生过的事。右边换个条件，再判断一次。</small></button>
+          </div>
+          <figure id="preview">
+            <button class="capture" type="button" data-zoom aria-label="放大查看客户端界面">
+              <img src="./rift/review.webp" width="1920" height="1200" loading="lazy" alt="单局对位。10 分钟差 13 刀，15 分钟差 7 刀。先看看是哪段时间追了回来。">
+              <span><svg  width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+            <figcaption aria-live="polite">10 分钟差 13 刀，15 分钟差 7 刀。先看看是哪段时间追了回来。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="practice" class="paper">
+      <div class="wrap exercise">
+        <div class="premise">
+          <p class="edition">决策训练 <span>/</span> 模拟练习</p>
+          <h2>这条龙，接不接？</h2>
+          <p>对面三个人在打小龙，打野也在。龙还有大半血。你和下路两人在有视野的入口，中路兵线能安全推进。</p>
+          <p id="condition">己方打野有惩戒，马上到。</p>
+        </div>
+        <div class="quiz">
+          <p id="step">第一种情况</p>
+          <div role="group" aria-labelledby="condition">
+            <button type="button" data-answer="hold"><b>A</b>守住亮着的入口，等打野汇合</button>
+            <button type="button" data-answer="leave"><b>B</b>发撤退信号，回中路把线送进塔</button>
+          </div>
+          <p role="status" id="feedback"></p>
+          <button type="button" id="change" hidden>换个条件再试 →</button>
+        </div>
+      </div>
+    </section>
+    <section id="download" class="wrap access">
+      <div>
+        <p class="edition">Windows x64 <span>/</span> 0.3.0-beta.6</p>
+        <h2>下载内测版</h2>
+        <p>本批定向邀请，暂未开放自助领取。<br>含本机分析和练习，不含付费模型额度。</p>
+        <p class="fine">安装包未签名。请确认来源，校验不符或系统拦截时停止安装。</p>
+      </div>
+      <div class="gate" data-version="0.3.0-beta.6" data-bytes="106386919">
+        <form id="unlock" autocomplete="off">
+          <label for="invitation">内测邀请码</label>
+          <div class="fields">
+            <input id="invitation" type="password" required maxlength="80" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="输入完整的 RC6 邀请码" aria-describedby="local message">
+            <button class="primary" type="submit" disabled><svg  width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> 下载</button>
+            <button class="cancel" type="button" hidden>取消</button>
+          </div>
+        </form>
+        <noscript>在浏览器中解密安装包需要开启 JavaScript。</noscript>
+        <progress aria-label="安装包下载进度" max="100" value="0" hidden></progress>
+        <p id="message" role="status" aria-live="polite"></p>
+        <a class="save" hidden>重新保存安装包</a>
+        <p id="local">邀请码只在浏览器内校验。安装后，在「设置 → 复盘教练」再输入同一条码。</p>
+        <details class="hash"><summary>106.39 MB · 查看 SHA-256</summary><p>RiftCoach-Setup-0.3.0-beta.6-x64.exe</p><code id="digest">de954538635b83aa68e0a4eee08ae0f7e88a8ef6877954cfa20ed9d4dccd7fb5</code></details>
+      </div>
+    </section>
+    <section id="faq" class="wrap questions">
+      <h2>常见问题</h2>
+      <div>
+        <details><summary>没收到邀请码，可以先体验什么？</summary><p>可以看两段<a href="#watch">客户端实录</a>，打开<a href="#look">完整界面</a>，或<a href="#practice">试做决策题</a>。这批由邀请人私下发码，本站不收集联系方式。请勿公开分享自己的码。</p></details>
+        <details><summary>需要上传录像或提供游戏密码吗？</summary><p>不需要。登录游戏客户端后，桌面应用会在空闲时读取当前账号可用的战绩。只有结算就看整局统计，有时间线才能核对事件。走位、技能和当时的视野，需要结合原始录像判断。</p></details>
+        <details><summary>教练会把我的战绩发到哪里？</summary><p>本批邀请码启用本机分析。战绩查询和版本资料需要联网，本机分析不把复盘交给外部模型。若另外启用自己的在线服务，首次分析、提问或测试连接可能发送相关资料并产生费用。</p></details>
+        <details><summary>安装包下不下来怎么办？</summary><p>请用 Windows 电脑上的新版 Edge 或 Chrome 打开本站，核对邀请码和版本。下载中断可以重试。校验通过后仍没看到文件，可以点「重新保存安装包」。不要关闭系统安全保护。</p></details>
+        <details><summary>会替我操作游戏吗？</summary><p>复盘和训练不会操作游戏。客户端另有需要本人当次授权的开排和接受匹配实验功能，尚未确认国服允许使用。请在游戏客户端内手动排队和确认。不会替你选人、禁用英雄或改符文。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><a class="brand" href="#top"><img src="./rift/mark.svg" width="27" height="27" alt="">Rift Coach</a><a href="/skillrunner/">访问 SkillRunner ↗</a></div>
+    <p>独立开发的英雄联盟复盘工具。站内录屏使用合成战绩，展示的是软件操作。英雄图标来自 Riot Data Dragon。</p>
+    <p lang="en">Rift Coach isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends. League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. League of Legends © Riot Games, Inc.</p>
+  </footer>
+  <dialog aria-label="客户端原图"><div><button type="button" class="enlarge">原始大小</button><button type="button" class="close">关闭 ×</button></div><section><img alt=""></section></dialog>
+</body>
+</html>
