@@ -10,6 +10,9 @@
   const save = get('.save');
   const progress = get('progress');
   const version = ui.dataset.version;
+  // A cached landing page must still request its own authenticated
+  // manifest and parts after a new release. beta.6 used the original URL.
+  const directory = version === '0.3.0-beta.6' ? 'beta' : version;
   const bytes = Number(ui.dataset.bytes);
   const sha256 = get('#digest').textContent.trim();
   const partSize = 24 * 1024 * 1024;
@@ -65,7 +68,7 @@
     };
     reset();
     try {
-      const res = await fetch('./rift/beta/' + name, {
+      const res = await fetch('./rift/' + directory + '/' + name, {
         cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal
       });
       if (res.status !== 200 || !res.body) throw Error('network');
