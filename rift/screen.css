@@ -1,5 +1,5 @@
 @font-face{font-family:Inter;src:url(latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Han;src:url(han.woff2?v=8) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Han;src:url(han.woff2?v=9) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--ink:#0c1014;--text:#f7f5ef;--dim:#a9b2bb;--gold:#f6cd83;--line:#2b3138;--mint:#7bd8c3;--paper:#eeede7;--width:min(88%,1336px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -70,6 +70,7 @@ h2{font-size:clamp(32px,3.05vw,50px);line-height:1.3;letter-spacing:-.045em}
 .chapters h3{font-size:clamp(20px,1.7vw,27px);line-height:1.4}
 .chapters>p{margin:8px 0 20px;color:var(--dim);font-size:14px}
 ol{list-style:none;padding:0}
+.chapters .comic-note{font-size:16px;line-height:1.75;color:#d2dbe0;margin:16px 0 28px}
 .chapters li{border-top:1px solid #343b42}
 .chapters li button{display:flex;align-items:center;width:100%;gap:22px;line-height:1.4;min-height:48px;text-align:left;font-size:16px}
 .chapters time{font:500 14px Inter,monospace;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -106,6 +107,14 @@ ol{list-style:none;padding:0}
 .access div>p:not(.edition,.fine,#message){color:#bdc6cd;font-size:16px}
 .fine{font-size:14px;color:#aab3bc;margin-top:18px}
 .gate{align-self:center}
+#personal strong{display:block;margin:0 0 4px;color:var(--mint);font-size:16px;font-weight:590}
+#copy-invite,#discard-invite{min-height:44px;color:var(--gold);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#copy-note:not(:empty){font-size:14px;color:var(--mint);margin-block:7px}
+#manual-copy.cleared{visibility:hidden}
+#manual-copy{padding:9px 12px;max-width:100%;width:100%;border:1px solid #808c95;border-radius:5px;background:#11181c;color:#fff;resize:none;overflow-wrap:anywhere}
+.gate:not(.personal) #discard-invite{display:none}
+.personal .fields button{width:100%;justify-content:center}
+.personal #local{max-width:38em}
 .gate label{font-weight:570;display:inline-block}
 .fields{gap:10px;margin:12px 0}
 .fields input{background:#141a1f;color:#f3f5f7;font-size:16px;border-radius:7px;border:1px solid #68717a;padding:13px 16px;min-width:0;width:100%;height:52px}
@@ -215,7 +224,7 @@ dialog.actual img{max-width:none;max-height:none;flex-shrink:0}
   .quiz [data-answer]{font-size:15px;padding:13px 12px}
   .quiz b{margin-right:12px}
   .switch{width:100%}
-  .switch button{flex:1;font-size:14px}
+  .switch button{flex:1;font-size:14px;min-height:44px;padding-inline:3px;white-space:nowrap}
   summary{font-size:16px}
   .nav-cta{font-size:13px;gap:6px}
 }

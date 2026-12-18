@@ -14,11 +14,26 @@
 
   const films = all('[data-clip]');
   const selectors = all('[data-show]');
+  function showPoster(film) {
+    const player = one('video',film);
+    if (!player.poster && player.dataset.poster) player.poster = player.dataset.poster;
+  }
+  const first = films.find(film => !film.hidden);
+  if (first && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        showPoster(first);
+        observer.disconnect();
+      }
+    }, { rootMargin: '160px' });
+    observer.observe(first);
+  } else if (first) showPoster(first);
   function showFilm(id) {
     setSelected(selectors, selectors.find(btn => btn.dataset.show === id));
     for (const film of films) {
       film.hidden = film.dataset.clip !== id;
       if (film.hidden) one('video',film).pause();
+      else showPoster(film);
     }
     return films.find(film => !film.hidden);
   }
@@ -35,7 +50,10 @@
     }
     video.play().catch(() => { /* Native controls and direct links remain available. */ });
   }
-  one('[data-watch]').addEventListener('click', () => playAt(showFilm('lane'),0));
+  all('[data-watch]').forEach(link=>link.addEventListener('click', () => {
+    const id=link.dataset.watch;
+    playAt(showFilm(films.some(el=>el.dataset.clip===id)?id:'lane'),0);
+  }));
   for (const film of films) {
     const video = one('video',film);
     const surface = document.createElement('div');
@@ -46,7 +64,7 @@
     play.type = 'button';
     play.setAttribute('aria-label','播放' + video.getAttribute('aria-label'));
     const mark = document.createElement('span');
-    mark.append(one('.play').cloneNode(true), document.createTextNode('播放实录'));
+    mark.append(one('.play').cloneNode(true), document.createTextNode(film.dataset.clip==='comic'?'播放漫画':'播放实录'));
     play.appendChild(mark);
     surface.append(video,play);
     video.controls = false;

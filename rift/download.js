@@ -9,7 +9,7 @@
   const message = get('#message');
   const save = get('.save');
   const progress = get('progress');
-  const legacy = ui.dataset.version === '0.3.0-beta.8' && new URLSearchParams(location.search).get('release') === '7';
+  const legacy = ['0.3.0-beta.8','0.3.0-beta.9'].includes(ui.dataset.version) && new URLSearchParams(location.search).get('release') === '7';
   if (legacy) {
     ui.dataset.version = '0.3.0-beta.7';
     ui.dataset.bytes = '106377762';
@@ -164,6 +164,139 @@
       return new Blob([file],{type:'application/octet-stream'});
     } finally { file.fill(0); }
   }
+  // The full signed pass is a bearer credential. Only the public download
+  // filename tag and public release paths may leave this closure automatically.
+  const panel = get('#personal');
+  const copy = get('#copy-invite');
+  const fallback = get('#manual-copy');
+  const title = document.querySelector('#download h2');
+  const benefit = document.querySelector('#benefit');
+  const local = get('#local');
+  const prior = document.querySelector('#prior');
+  let direct, expiryTimer, revision = 0;
+  const plain = panel && {title:title.textContent, benefit:benefit.cloneNode(true), local:local.textContent};
+  function discard() {
+    ++revision;
+    direct = undefined;
+    clearTimeout(expiryTimer);
+    if (!panel || legacy) return;
+    fallback.value = '';
+    fallback.hidden = true;
+    copy.disabled = false;
+    panel.hidden = true;
+    if (!input.hidden) return;
+    title.textContent = plain.title;
+    benefit.replaceChildren(...plain.benefit.cloneNode(true).childNodes);
+    local.textContent = plain.local;
+    prior.hidden = false;
+    input.hidden = get('label').hidden = false;
+    input.required = true;
+    start.querySelector('span').textContent = '下载';
+    get('.hash p').textContent = fileName;
+    ui.classList.remove('personal');
+    get('#copy-note').textContent = '';
+  }
+  function reset(note='', error=false) {
+    pending?.abort('cancelled');
+    ready();
+    forgetFile();
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+    discard();
+    start.disabled = false;
+    tell(note,error);
+  }
+  function takeFragment() {
+    if (!location.hash.startsWith('#invite=')) return;
+    const pass = location.hash.slice(8);
+    history.replaceState(null,'',location.pathname + '#download');
+    document.querySelector('#download').scrollIntoView({behavior:'instant'});
+    return pass;
+  }
+  function expired() {
+    reset('这份邀请已到期，请联系发给你链接的人。',true);
+  }
+  function checkExpiry() {
+    if (!direct) return;
+    const left = direct.until - Date.now();
+    if (left <= 0) return expired();
+    expiryTimer = setTimeout(checkExpiry,Math.min(left, 2147483647));
+  }
+  async function accept(pass) {
+    reset();
+    if (!panel || legacy) {
+      tell('请在新版下载页重新打开完整的邀请链接。',true);
+      return;
+    }
+    const order = revision;
+    start.disabled = true;
+    tell('正在本机校验邀请…');
+    try {
+      if (pass.length > 640 || !/^RC8\.RC6[A-HJ-NP-Z2-9]{30}\.[a-z0-9]{6,12}\.[A-Za-z0-9_-]{26,324}\.[A-Za-z0-9_-]{86}$/.test(pass)) throw Error();
+      const [,code,expiry,,sig] = pass.split('.');
+      const until = parseInt(expiry,36);
+      const from64 = raw => Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')), ch=>ch.charCodeAt(0));
+      const issuer = await crypto.subtle.importKey('spki',from64(ui.dataset.issuer),'Ed25519',false,['verify']);
+      const signature = from64(sig);
+      if (btoa(String.fromCharCode(...signature)).replaceAll('+','-').replaceAll('/','_').slice(0,-2)!==sig ||
+          !Number.isSafeInteger(until) || until>8640000000000000 ||
+          !await crypto.subtle.verify('Ed25519',issuer,signature,text(pass.slice(0,-87)))) throw Error();
+      const tag = hex(await crypto.subtle.digest('SHA-256',text(pass))).slice(0,16);
+      if (order !== revision) return;
+      if (until<=Date.now()) return expired();
+      direct = {code,pass,until,name:'RiftCoach-Invite-'+tag+'.exe'};
+      title.textContent = '你的教练邀请';
+      benefit.textContent = '先在 Windows 电脑上下载安装包。首次打开客户端时，点「使用剪贴板里的邀请」就能启用 DeepSeek 复盘。';
+      local.textContent = '链接和剪贴板里的邀请码都含专用密钥，请勿转发。启用后，主动提问的内容会发给 DeepSeek，产生的费用由邀请人承担。';
+      prior.hidden = true;
+      input.hidden = get('label').hidden = true;
+      input.required = false;
+      ui.classList.add('personal');
+      panel.hidden = false;
+      get('#until').textContent = '邀请有效至 ' + new Date(until).toLocaleString('zh-CN',{dateStyle:'medium',timeStyle:'short',hour12:false});
+      start.querySelector('span').textContent = '下载并复制邀请';
+      get('.hash p').textContent = direct.name;
+      tell('');
+      checkExpiry();
+    } catch (error) {
+      if (order !== revision) return;
+      tell(error.name === 'NotSupportedError' ? '请用新版 Edge 或 Chrome 打开这份邀请。' : '链接不完整或校验失败，请重新打开收到的原始链接。',true);
+    } finally {
+      if (order === revision) start.disabled = false;
+    }
+  }
+  async function copyPass(reveal=false) {
+    const ticket = direct;
+    if (!ticket) return;
+    if (ticket.until<=Date.now()) return expired();
+    const info = get('#copy-note');
+    fallback.value = '';
+    fallback.hidden = true;
+    try {
+      await navigator.clipboard.writeText(ticket.pass);
+      if (ticket===direct) info.textContent = '邀请已复制。安装前请保留剪贴板内容，被覆盖后可再次复制。';
+    } catch {
+      if (ticket!==direct) return;
+      if (!reveal) {
+        info.textContent = '浏览器未允许复制。点「复制邀请」可手动复制。';
+        return;
+      }
+      info.textContent = '请按 Ctrl + C 复制已选内容。用完请清除剪贴板。';
+      fallback.classList.remove('cleared');
+      fallback.value = ticket.pass;
+      fallback.hidden = false;
+      fallback.select();
+    }
+  }
+  copy?.addEventListener('click',()=>copyPass(true));
+  // Keep its height through pointerup. Otherwise pressing a lower button
+  // would move the button out from under the pointer before the click.
+  fallback?.addEventListener('blur',()=>{
+    fallback.value='';
+    fallback.classList.add('cleared');
+  });
+  get('#discard-invite')?.addEventListener('click',()=>reset('已清除本页邀请。如已复制，请另行清除剪贴板。'));
+
   cancel.addEventListener('click', () => pending?.abort('cancelled'));
   // Keep only the download segment if a recipient pastes the entire pass.
   input.addEventListener('paste', event => {
@@ -179,11 +312,7 @@
     input.removeAttribute('aria-invalid');
     if (!pending) { tell(''); forgetFile(); }
   });
-  window.addEventListener('pagehide', () => {
-    pending?.abort('cancelled');
-    input.value = '';
-    forgetFile();
-  });
+  let initial = takeFragment();
   if (!window.isSecureContext || !window.crypto?.subtle || !window.ReadableStream) {
     tell('请在 Windows 电脑上用新版 Edge 或 Chrome，通过 HTTPS 打开本站。',true);
     return;
@@ -194,11 +323,20 @@
     return;
   }
   start.disabled = false;
+  if (initial !== undefined) { void accept(initial); initial = undefined; }
+  window.addEventListener('hashchange',()=>{
+    const pass=takeFragment();
+    if (pass!==undefined) void accept(pass);
+  });
+  window.addEventListener('pagehide',()=>reset());
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || start.disabled) return;
     forgetFile();
-    let code = input.value.replace(/[ \t-]/g,'').toUpperCase();
+    const ticket = direct;
+    if (ticket && ticket.until <= Date.now()) return expired();
+    if (ticket) void copyPass();
+    let code = ticket?.code ?? input.value.replace(/[ \t-]/g,'').toUpperCase();
     input.value = '';
     if (!/^RC6[A-HJ-NP-Z2-9]{30}$/.test(code)) {
       input.setAttribute('aria-invalid','true');
@@ -223,18 +361,23 @@
       const blob = await unpack(key,meta,controller);
       if (controller.signal.aborted) throw Error('cancelled');
       save.href = URL.createObjectURL(blob);
-      save.download = fileName;
+      if (ticket && ticket.until<=Date.now()) return expired();
+      save.download = ticket?.name ?? fileName;
       save.hidden = false;
-      tell('校验通过。请在浏览器下载列表中查看，安装后到「设置 → 复盘教练」输入邀请码。');
+      tell(ticket ? '校验通过。请运行下载的 .exe，保留文件名，首次打开时点「使用剪贴板里的邀请」。'
+        : '校验通过。请在浏览器下载列表中查看，安装后到「设置 → 复盘教练」输入邀请码。');
       revocation = setTimeout(forgetFile,5*60*1000);
       save.click();
     } catch (error) {
+      if (pending !== controller) return;
       const reason = controller.signal.aborted ? controller.signal.reason : error.message;
       if (reason === 'invalid') input.setAttribute('aria-invalid','true');
-      tell(Object.hasOwn(problem,reason) ? problem[reason] : problem.network,reason !== 'cancelled');
+      let warning = Object.hasOwn(problem,reason) ? problem[reason] : problem.network;
+      if (ticket) warning=warning.replace('再输入邀请码重试','再点下载重试').replace('可重新输入邀请码下载','可以再次下载');
+      tell(warning,reason !== 'cancelled');
     } finally {
       raw.fill(0);
-      ready();
+      if (pending === controller) ready();
     }
   });
 })();
