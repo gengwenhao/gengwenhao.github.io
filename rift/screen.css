@@ -1,5 +1,5 @@
 @font-face{font-family:Inter;src:url(latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Han;src:url(han.woff2?v=7) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Han;src:url(han.woff2?v=8) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--ink:#0c1014;--text:#f7f5ef;--dim:#a9b2bb;--gold:#f6cd83;--line:#2b3138;--mint:#7bd8c3;--paper:#eeede7;--width:min(88%,1336px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -230,3 +230,44 @@ dialog.actual img{max-width:none;max-height:none;flex-shrink:0}
   .brand{font-size:16px}
   .quiz [data-answer]{font-size:14px}
 }
+
+/* One example match, from champion select to the postgame timeline. */
+.hero{grid-template-columns:44% 56%;padding-block:clamp(40px,5vw,78px)}
+.hero h1{font-size:clamp(42px,4.65vw,72px)}
+.hero .intro{max-width:23em}
+.path{min-width:0;padding:0 clamp(18px,2.45vw,40px) 24px;background:linear-gradient(135deg,#19262b,#12181e 66%);border:1px solid #344044;border-radius:16px;box-shadow:0 28px 70px -34px #000}
+.moments{display:flex;justify-content:space-between;border-bottom:1px solid #344047}
+.moments button{padding:18px 0 16px;min-width:22%;border-bottom:2px solid transparent;color:#b1bbc1;font-weight:590}
+.moments button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.moments button:hover,.phase a{color:var(--gold)}
+.moments small{font-size:11px;color:#b0bbc0;margin-left:3px}
+.phase{padding-top:24px}
+.moment-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.moment-head h2{font-size:clamp(22px,1.85vw,29px)}
+.phase small,.moment-head span{font-size:13px;color:var(--dim)}
+#during .moment-head span{color:var(--gold)}
+.phase p{font-size:15px;color:#becbd0;margin:9px 0 18px}
+.roster>div{display:grid;grid-template-columns:24% 26% 32% 18%;align-items:center;padding:8px 14px;font-size:15px;border-top:1px solid #ffffff12;font-variant-numeric:tabular-nums}
+.roster>div:first-child{font-size:12px;color:var(--dim);border:0}
+.roster>div span{display:flex;align-items:center;gap:9px}
+.roster>div span:last-child{justify-content:end}
+.roster svg{color:#a8bbc1}
+.roster b{font-weight:500}
+.roster svg[viewBox="0 0 100 5"]{width:41%;color:#81969d}
+.roster .focus{background:#7bd8c312}
+.roster .focus,.roster .focus svg{color:var(--mint)}
+.phase .takeaway{padding-left:15px;border-left:2px solid var(--gold);color:#e0e4e6;margin:20px 0 14px}
+.takeaway strong{color:var(--gold);margin-right:12px}
+.river{display:block;width:100%;margin:32px 0;background:#101a20;border-radius:8px}
+.path .opening{margin:0}
+@media(max-width:900px){
+ .hero{display:block}.path{margin-top:36px}.hero h1{font-size:clamp(40px,8vw,62px)}
+}
+@media(max-width:560px){
+ .moments button{font-size:14px;padding:14px 0 12px}.phase{padding-top:18px}
+ .phase p,.roster>div{font-size:14px}.phase small,.moment-head span{font-size:12px}
+ .roster>div{padding:8px 2px;grid-template-columns:26% 29% 25% 20%}.roster>div span{gap:4px}
+ .roster svg[viewBox="0 0 100 5"]{display:none}.path{padding:0 14px 18px}
+}
+
+#prior{display:inline-block;padding-block:10px;color:var(--gold);font-size:14px}

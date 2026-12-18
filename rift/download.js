@@ -9,6 +9,20 @@
   const message = get('#message');
   const save = get('.save');
   const progress = get('progress');
+  const legacy = ui.dataset.version === '0.3.0-beta.8' && new URLSearchParams(location.search).get('release') === '7';
+  if (legacy) {
+    ui.dataset.version = '0.3.0-beta.7';
+    ui.dataset.bytes = '106377762';
+    get('#digest').textContent = '1db2d413fe268d62b9a3b6142f4f4fe4a8f509a9446725413960dcf45caeb795';
+    get('.hash summary').textContent = '106.38 MB · 查看 SHA-256';
+    get('.hash p').textContent = 'RiftCoach-Setup-0.3.0-beta.7-x64.exe';
+    document.querySelector('#edition').textContent = 'Windows x64 / 0.3.0-beta.7';
+    document.querySelector('#benefit').textContent = '旧版只支持原批次的本机分析，没有 RC8 在线复盘。';
+    const back = document.querySelector('#prior');
+    back.textContent='返回新版下载 ↗';
+    back.href='./#download';
+    get('#local').textContent = '安装后在「设置 → 复盘教练」输入原来的 RC6 码。';
+  }
   const version = ui.dataset.version;
   // A cached landing page must still request its own authenticated
   // manifest and parts after a new release. beta.6 used the original URL.
@@ -151,6 +165,16 @@
     } finally { file.fill(0); }
   }
   cancel.addEventListener('click', () => pending?.abort('cancelled'));
+  // Keep only the download segment if a recipient pastes the entire pass.
+  input.addEventListener('paste', event => {
+    const value = event.clipboardData?.getData('text/plain').trim() || '';
+    if (!value.startsWith('RC8.')) return;
+    event.preventDefault();
+    const part = value.split('.', 2)[1];
+    input.value = /^RC6[A-HJ-NP-Z2-9]{30}$/.test(part) ? part : '';
+    input.dispatchEvent(new Event('input'));
+    tell(input.value ? '已取出下载码。请保留完整专属码，安装后使用。' : problem.format,!input.value);
+  });
   input.addEventListener('input', () => {
     input.removeAttribute('aria-invalid');
     if (!pending) { tell(''); forgetFile(); }
@@ -201,7 +225,7 @@
       save.href = URL.createObjectURL(blob);
       save.download = fileName;
       save.hidden = false;
-      tell('校验通过。请在浏览器下载列表中查看，安装后用同一邀请码启用教练。');
+      tell('校验通过。请在浏览器下载列表中查看，安装后到「设置 → 复盘教练」输入邀请码。');
       revocation = setTimeout(forgetFile,5*60*1000);
       save.click();
     } catch (error) {

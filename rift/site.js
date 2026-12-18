@@ -4,6 +4,14 @@
   const all = (selector, root=document) => [...root.querySelectorAll(selector)];
   const setSelected = (items, selected) => items.forEach(btn => btn.setAttribute('aria-pressed', String(btn === selected)));
 
+  const moments = all('[data-phase]');
+  function selectPhase(button) {
+    setSelected(moments, button);
+    for (const panel of all('.phase')) panel.hidden = panel.id !== button.dataset.phase;
+  }
+  moments.forEach(button => button.addEventListener('click', () => selectPhase(button)));
+  if (moments.length) selectPhase(moments[0]);
+
   const films = all('[data-clip]');
   const selectors = all('[data-show]');
   function showFilm(id) {
@@ -76,17 +84,6 @@
     });
   }
 
-  const screens = all('[data-screen]');
-  const preview = one('#preview img');
-  for (const button of screens) {
-    button.addEventListener('click', () => {
-      setSelected(screens,button);
-      const text = one('small',button).textContent;
-      one('#preview figcaption').textContent = text;
-      preview.alt = one('span',button).textContent + '。' + text;
-      preview.src = './rift/' + button.dataset.screen + '.webp';
-    });
-  }
   const dialog = one('dialog');
   const original = one('img',dialog);
   const resize = one('.enlarge',dialog);
@@ -111,38 +108,4 @@
   resize.addEventListener('click', () => setSize(!dialog.classList.contains('actual')));
   close.addEventListener('click', () => dialog.close());
   pane.addEventListener('click', event => { if (event.target === pane) dialog.close(); });
-
-  const options = all('[data-answer]');
-  const condition = one('#condition');
-  const initial = condition.textContent;
-  const feedback = one('#feedback');
-  const change = one('#change');
-  let second = false;
-  options.forEach(btn => btn.addEventListener('click', () => {
-    for (const option of options) {
-      const picked = btn === option;
-      option.dataset.selected = String(picked);
-      option.setAttribute('aria-pressed',String(picked));
-    }
-    const better = btn.dataset.answer === (second ? 'leave' : 'hold');
-    feedback.textContent = (better ? '判断合适。' : '再看打野能不能到。') + (second ?
-      '等到打野复活就赶不上了。先叫队友撤，推完中线就走。' :
-      '打野马上到，先守住有视野的入口。如果对方分人过来，沿着亮着的路退，不用硬进龙坑。');
-    change.hidden = false;
-  }));
-  change.addEventListener('click', () => {
-    second = !second;
-    condition.textContent = second ? '己方打野还要半分钟复活。' : initial;
-    one('#step').textContent = second ? '第二种情况' : '第一种情况';
-    change.textContent = second ? '再做一次 ↻' : '换个条件再试 →';
-    change.hidden = true;
-    feedback.textContent = '';
-    for (const option of options) {
-      delete option.dataset.selected;
-      option.setAttribute('aria-pressed','false');
-    }
-    condition.tabIndex = -1;
-    condition.focus({preventScroll:true});
-    if (condition.getBoundingClientRect().top < 0) condition.scrollIntoView({block:'center'});
-  });
 })();
